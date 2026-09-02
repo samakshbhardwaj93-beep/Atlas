@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Deep Field — an interactive 3D map of the solar system, nearby nebulae, and distant galaxies." />
+    <title>Deep Field — an interactive map of the universe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Loading veil -->
+    <div id="df-loading" class="df-loading">
+      <div class="df-loading-mark">DEEP FIELD</div>
+      <div class="df-loading-bar"><i id="df-loading-fill"></i></div>
+      <div class="df-loading-status" id="df-loading-status">Plotting stars…</div>
+    </div>
+
+    <!-- 3D canvas -->
+    <canvas id="df-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top bar -->
+    <header class="df-topbar">
+      <a class="df-back" href="../index.html#selected-work">← Portfolio</a>
+      <div class="df-title">
+        <strong>Deep Field</strong>
+        <span>An interactive map of the observable universe</span>
+      </div>
+      <div class="df-search-wrap">
+        <input id="df-search" class="df-search" type="text" placeholder="Search a planet, nebula or galaxy…" autocomplete="off" aria-label="Search celestial objects" />
+        <ul id="df-search-results" class="df-search-results" role="listbox" hidden></ul>
+      </div>
+    </header>
+
+    <!-- Legend / category filter -->
+    <nav class="df-legend" aria-label="Object categories">
+      <button class="df-legend-item is-active" data-category="all"><i style="background:#f4f2ff"></i>All</button>
+      <button class="df-legend-item" data-category="solar"><i style="background:#ff8a5b"></i>Solar system</button>
+      <button class="df-legend-item" data-category="nebula"><i style="background:#d98cff"></i>Nebulae</button>
+      <button class="df-legend-item" data-category="galaxy"><i style="background:#7fe7d0"></i>Galaxies</button>
+    </nav>
+
+    <!-- Bottom control bar -->
+    <footer class="df-controls">
+      <button id="df-play" class="df-icon-btn" aria-pressed="true" aria-label="Pause time">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
+      </button>
+      <div class="df-speed">
+        <label for="df-speed-range">Time speed</label>
+        <input id="df-speed-range" type="range" min="0" max="4" step="0.01" value="1" />
+        <span id="df-speed-value">1×</span>
+      </div>
+      <div class="df-divider"></div>
+      <button id="df-zoom-out" class="df-icon-btn" aria-label="Zoom out">−</button>
+      <button id="df-reset" class="df-icon-btn df-icon-btn-wide" aria-label="Reset view">Reset view</button>
+      <button id="df-zoom-in" class="df-icon-btn" aria-label="Zoom in">+</button>
+    </footer>
+
+    <!-- Object info panel -->
+    <aside id="df-panel" class="df-panel" aria-live="polite">
+      <button id="df-panel-close" class="df-panel-close" aria-label="Close panel">×</button>
+      <p id="df-panel-kind" class="df-panel-kind">Planet</p>
+      <h2 id="df-panel-name">—</h2>
+      <p id="df-panel-desc"></p>
+      <dl id="df-panel-facts" class="df-panel-facts"></dl>
+    </aside>
+
+    <p class="df-hint" id="df-hint">Drag to orbit · scroll to zoom · click an object</p>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
